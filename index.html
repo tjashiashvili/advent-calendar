@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tekla Jashiashvili | PR & Communication Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f5efe5;
+    color: #442a2b;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+header {
+    text-align: center;
+    padding: 45px 20px 10px;
+}
+
+.small-title {
+    color: #a17b58;
+    letter-spacing: 3px;
+    font-size: 11px;
+    margin-bottom: 14px;
+    font-weight: 600;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6.5vw, 62px);
+    font-weight: 500;
+    color: #702e37;
+    margin-bottom: 12px;
+}
+
+header p {
+    font-size: 14px;
+    color: #826d62;
+    line-height: 1.7;
+}
+
+.line {
+    width: 55px;
+    height: 1px;
+    background: #bd9565;
+    margin: 18px auto 12px;
+}
+
+.calendar-section {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 10px 30px 90px;
+}
+
+.calendar-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.calendar-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: #702e37;
+}
+
+.calendar-heading p {
+    color: #917c6e;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.progress-badge {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 5px 14px;
+    border: 1px solid #d7c3a6;
+    background: #faf5ec;
+    color: #762f3b;
+    font-size: 12px;
+    border-radius: 20px;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-auto-rows: minmax(175px, auto);
+    grid-auto-flow: dense;
+    gap: 18px;
+}
+
+.door {
+    min-height: 175px;
+    border: 1px solid #d7c3a6;
+    background: #762f3b;
+    color: #f8edda;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: .3s ease;
+    padding: 18px 14px;
+    box-shadow: 4px 5px 0 #d9c8b2;
+    user-select: none;
+}
+
+/* ნამდვილი ადვენტ-კალენდრის სტილში სხვადასხვა ზომის კარები */
+.door.wide {
+    grid-column: span 2;
+}
+
+.door.tall {
+    grid-row: span 2;
+}
+
+.door.featured {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.door.wide .number,
+.door.tall .number {
+    font-size: 54px;
+}
+
+.door.featured .number {
+    font-size: 64px;
+}
+
+.door.featured .door-name {
+    font-size: 14px;
+    letter-spacing: 1.2px;
+}
+
+.door:nth-child(3n) {
+    background: #9d5b67;
+    color: #fbf5ee;
+}
+
+.door:nth-child(4n) {
+    background: #faf3e8;
+    color: #762f3b;
+}
+
+.door:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(80, 40, 40, .18);
+}
+
+.door.opened {
+    border: 1.5px solid #bd9565;
+}
+
+.number {
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
+    line-height: 1;
+}
+
+.door-name {
+    font-size: 13px;
+    margin-top: 12px;
+    text-align: center;
+    letter-spacing: .8px;
+    opacity: .92;
+}
+
+.star {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 11px;
+    opacity: .75;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    border-top: 1px solid #dfd0bb;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #9e8a7a;
+}
+
+/* MODAL - ეკრანის ცენტრში გამოსაჩენი ფანჯარა */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(35, 18, 20, .65);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #fbf6ee;
+    border: 1.5px solid #d4bea0;
+    max-width: 720px;
+    width: 94%;
+    padding: 55px 50px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, .3);
+    animation: modalPop .28s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+@keyframes modalPop {
+    from {
+        transform: scale(.94);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.modal-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 68px;
+    color: #762f3b;
+}
+
+.modal-line {
+    width: 55px;
+    height: 1.5px;
+    background: #c79e6b;
+    margin: 18px auto;
+}
+
+.modal-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 600;
+    color: #5b252c;
+    margin-bottom: 22px;
+}
+
+.modal-content p {
+    font-size: 19px;
+    line-height: 1.9;
+    color: #4f3a32;
+}
+
+.strength-list {
+    list-style: none;
+    margin-top: 20px;
+    text-align: left;
+    display: inline-block;
+    width: 100%;
+    max-width: 560px;
+}
+
+.strength-list li {
+    font-size: 18px;
+    line-height: 1.65;
+    color: #4f3a32;
+    padding: 10px 0;
+    border-bottom: 1px dashed #e2d2bc;
+}
+
+.strength-list li:last-child {
+    border-bottom: none;
+}
+
+.strength-list li::before {
+    content: "✦ ";
+    color: #bd9565;
+    margin-right: 8px;
+}
+
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.contact-link {
+    display: inline-block;
+    padding: 13px 20px;
+    border: 1px solid #d4bea0;
+    background: #f5efe5;
+    color: #762f3b;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 500;
+    transition: .2s ease;
+}
+
+.contact-link:hover {
+    background: #762f3b;
+    color: #f8edda;
+}
+
+.modal-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e4d5c0;
+}
+
+.nav-btn {
+    background: transparent;
+    border: 1px solid #d4bea0;
+    color: #762f3b;
+    padding: 10px 18px;
+    font-size: 15px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: .2s ease;
+}
+
+.nav-btn:hover {
+    background: #762f3b;
+    color: #f8edda;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    font-size: 32px;
+    background: none;
+    border: none;
+    color: #9e8777;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #762f3b;
+}
+
+/* პატარა გულების ანიმაცია მე-15 კარის გახსნისას */
+.floating-heart {
+    position: fixed;
+    bottom: 8%;
+    pointer-events: none;
+    z-index: 2000;
+    user-select: none;
+    animation: floatHeartUp var(--dur, 2.4s) ease-out forwards;
+}
+
+@keyframes floatHeartUp {
+    0% {
+        transform: translateY(0) translateX(0) scale(0.4) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.95;
+        transform: translateY(-40px) translateX(calc(var(--drift, 0px) * 0.2)) scale(1.05) rotate(var(--rot, 10deg));
+    }
+    100% {
+        transform: translateY(-78vh) translateX(var(--drift, 0px)) scale(0.85) rotate(calc(var(--rot, 10deg) * 2));
+        opacity: 0;
+    }
+}
+
+@media (max-width: 900px) {
+    .calendar {
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: minmax(160px, auto);
+        gap: 14px;
+    }
+
+    .door {
+        min-height: 160px;
+    }
+
+    .door.featured {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+}
+
+@media (max-width: 650px) {
+    .calendar {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: minmax(145px, auto);
+        gap: 12px;
+    }
+
+    .door {
+        min-height: 145px;
+        padding: 12px 8px;
+    }
+
+    .door.tall {
+        grid-row: span 1;
+    }
+
+    .door.wide,
+    .door.featured {
+        grid-column: span 2;
+    }
+
+    .door .number {
+        font-size: 34px;
+    }
+
+    .door.wide .number,
+    .door.featured .number {
+        font-size: 42px;
+    }
+
+    .door .door-name {
+        font-size: 11px;
+    }
+
+    header {
+        padding-top: 45px;
+    }
+
+    .modal-content {
+        padding: 35px 22px;
+    }
+}
+
+@media (max-width: 400px) {
+    .calendar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="small-title">A LITTLE INTRODUCTION TO ME</div>
+
+    <h1>My Advent Calendar</h1>
+
+    <p>
+        15 doors. 15 little stories.<br>
+        One person you are about to discover.
+    </p>
+
+    <div class="line"></div>
+</header>
+
+<section class="calendar-section">
+
+    <div class="calendar-heading">
+        <h2>Discover My World</h2>
+        <p>Select a door to reveal a chapter of my story ✦</p>
+        <div class="progress-badge" id="progressBadge">Opened: 0 / 15</div>
+    </div>
+
+    <div class="calendar" id="calendar"></div>
+
+</section>
+
+<footer>
+    CRAFTED WITH CREATIVITY · TEKLA JASHIASHVILI
+</footer>
+
+<div class="modal" id="modal" onclick="outsideClose(event)">
+    <div class="modal-content">
+
+        <button class="close" onclick="closeModal()" aria-label="Close">×</button>
+
+        <div class="modal-number" id="modalNumber">01</div>
+
+        <div class="modal-line"></div>
+
+        <h2 id="modalTitle"></h2>
+
+        <p id="modalText"></p>
+        <div id="modalExtra"></div>
+
+        <div class="modal-line"></div>
+
+        <div class="modal-nav">
+            <button class="nav-btn" onclick="stepDoor(-1)">← Previous</button>
+            <button class="nav-btn" onclick="stepDoor(1)">Next →</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+const doors = [
+    {
+        title: "Who I Am",
+        text: "Hello! I'm Tekla Jashiashvili — a Public Relations student driven by curiosity, bold ideas, and the power of well-crafted words. This interactive advent calendar is a curated peek into my projects, skills, and creative mindset."
+    },
+    {
+        title: "Academic Path",
+        text: "After graduating from Public School #18, I enrolled in the Bachelor's program in Public Relations and Communication at Caucasus University (Caucasus School of Media - CSM) in 2025."
+    },
+    {
+        title: "My Vision",
+        text: "I believe the best communication doesn't feel like advertising — it feels like a genuine conversation. When brands listen first and speak with honesty, they earn real cultural relevance and lasting trust."
+    },
+    {
+        title: "Core Strengths",
+        text: "Key qualities I bring to every project and team:",
+        extra: `
+            <ul class="strength-list">
+                <li><strong>Creative &amp; Strategic Thinking</strong></li>
+                <li><strong>Attention to Detail</strong></li>
+                <li><strong>Adaptability &amp; Curiosity</strong></li>
+                <li><strong>Collaborative Spirit</strong></li>
+                <li><strong>Time Management &amp; Organization</strong></li>
+            </ul>
+        `
+    },
+    {
+        title: "Practical Toolkit",
+        text: "Writing press releases, pitching journalists, organizing brand launch events, analyzing target audiences, and turning raw ideas into structured campaign plans."
+    },
+    {
+        title: "Digital Suite",
+        text: "Hands-on experience with Canva for layout and social design, Flourish for interactive charts, Microsoft Office for documentation, and content scheduling workflows."
+    },
+    {
+        title: "Case Study: MYSTRA",
+        text: "Academic PR Project: MYSTRA is a surprise-travel app concept where users book a trip based on their budget and dates, without knowing the destination until right before departure. For this project, I built the launch campaign from scratch: crafting the 'dare to travel blind' concept, writing the press release and media pitch, designing a mystery launch event, and mapping out teaser social content."
+    },
+    {
+        title: "Creative Copy",
+        text: "From punchy headlines to engaging captions, I love finding the exact tone of voice that makes a brand sound human, memorable, and impossible to scroll past."
+    },
+    {
+        title: "Crisis & Reputation",
+        text: "Studying how brands navigate sensitive moments, protect public trust, and maintain credibility through transparent, timely responses."
+    },
+    {
+        title: "Data Journalism",
+        text: "University Research Project: I collected and analyzed real job market listings from Jobs.ge to identify the most in-demand skills in Georgia. Using Flourish, I transformed raw spreadsheets into clean, interactive visuals that make hiring trends easy to grasp at a glance."
+    },
+    {
+        title: "Languages",
+        text: "Georgian (Native) and English (Fluent for academic and professional work). Currently motivated to learn Spanish next to connect with even broader cultures and ideas."
+    },
+    {
+        title: "Currently Learning",
+        text: "At Caucasus School of Media, my coursework focuses on three core subjects: Public Relations & Strategic Communication, Creative Writing & Copywriting, and Digital Storytelling & Multimedia Content Creation — blending theory with real-world creative briefs."
+    },
+    {
+        title: "My Guiding Value",
+        text: "Simplicity over noise. Great ideas don't need complicated jargon — if a message is clear, honest, and human, people will remember it."
+    },
+    {
+        title: "Why Work With Me",
+        text: "What I bring to your team, internship, or creative project:",
+        extra: `
+            <ul class="strength-list">
+                <li><strong>Fresh Perspective:</strong> Up-to-date with digital trends, youth culture, and modern visual formats.</li>
+                <li><strong>Ideas + Execution:</strong> Comfortable both brainstorming concepts and writing the actual copy.</li>
+                <li><strong>Fast &amp; Dependable:</strong> Quick learner who takes ownership, meets deadlines, and loves teamwork.</li>
+            </ul>
+        `
+    },
+    {
+        title: "Let's Connect",
+        text: "Thank you for exploring all 15 doors! Feel free to reach out via Email, Phone, or LinkedIn — I'd love to connect and collaborate.",
+        extra: `
+            <div class="contact-links">
+                <a class="contact-link" href="mailto:t_jashiashvili@cu.edu.ge">✉ t_jashiashvili@cu.edu.ge</a>
+                <a class="contact-link" href="tel:+995555251909">☎ +995 555 25 19 09</a>
+                <a class="contact-link" href="https://www.linkedin.com/in/tekla-jashiashvili-062964455" target="_blank" rel="noopener noreferrer">in LinkedIn Profile</a>
+            </div>
+        `
+    }
+];
+
+const calendar = document.getElementById("calendar");
+const openedSet = new Set();
+let currentIndex = 0;
+
+// კარების ზომების პატერნები, რომ 5-სვეტიან ბადეში იდეალურად და ლამაზად ჩაჯდეს ცარიელი ადგილების გარეშე
+const layoutPatterns = [
+    ["wide", "", "tall", "", "", "", "wide", "", "", "", "", "wide", "", "", "featured"],
+    ["", "tall", "", "wide", "", "wide", "", "", "", "tall", "", "", "wide", "", "wide"],
+    ["tall", "", "", "wide", "", "", "wide", "tall", "", "", "", "", "wide", "", "wide"]
+];
+const chosenLayout = layoutPatterns[Math.floor(Math.random() * layoutPatterns.length)];
+
+doors.forEach((door, index) => {
+    const number = String(index + 1).padStart(2, "0");
+
+    const element = document.createElement("div");
+    const sizeClass = chosenLayout[index];
+    element.className = sizeClass ? `door ${sizeClass}` : "door";
+    element.id = `door-${index}`;
+
+    element.innerHTML = `
+        <span class="star">✦</span>
+        <div class="number">${number}</div>
+        <div class="door-name">${door.title}</div>
+    `;
+
+    element.addEventListener("click", () => {
+        openModal(index);
+    });
+
+    calendar.appendChild(element);
+});
+
+function openModal(index) {
+    currentIndex = index;
+    const door = doors[index];
+    const number = String(index + 1).padStart(2, "0");
+
+    openedSet.add(index);
+    const doorEl = document.getElementById(`door-${index}`);
+    if (doorEl) {
+        doorEl.classList.add("opened");
+        doorEl.querySelector(".star").textContent = "✓";
+    }
+    document.getElementById("progressBadge").textContent = `Opened: ${openedSet.size} / ${doors.length}`;
+
+    document.getElementById("modalNumber").textContent = number;
+    document.getElementById("modalTitle").textContent = door.title;
+    document.getElementById("modalText").textContent = door.text;
+
+    const modalExtra = document.getElementById("modalExtra");
+    modalExtra.innerHTML = door.extra || "";
+
+    document.getElementById("modal").style.display = "flex";
+
+    // თუ მე-15 კარი გაიხსნა (index === 14), ამოიყაროს პატარა გულები
+    if (index === 14) {
+        launchHearts();
+    }
+}
+
+function launchHearts() {
+    const colors = ["#762f3b", "#a17a54", "#b84a5a", "#c9a779"];
+    const totalHearts = 28;
+
+    for (let i = 0; i < totalHearts; i++) {
+        setTimeout(() => {
+            const heart = document.createElement("div");
+            heart.className = "floating-heart";
+            heart.textContent = "♥";
+
+            const leftPos = 15 + Math.random() * 70;
+            const size = 14 + Math.random() * 14;
+            const duration = 2.0 + Math.random() * 1.4;
+            const drift = (Math.random() - 0.5) * 140;
+            const rotation = (Math.random() - 0.5) * 50;
+
+            heart.style.left = `${leftPos}vw`;
+            heart.style.fontSize = `${size}px`;
+            heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+            heart.style.setProperty("--dur", `${duration}s`);
+            heart.style.setProperty("--drift", `${drift}px`);
+            heart.style.setProperty("--rot", `${rotation}deg`);
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000 + 100);
+        }, i * 55);
+    }
+}
+
+function stepDoor(delta) {
+    const nextIndex = (currentIndex + delta + doors.length) % doors.length;
+    openModal(nextIndex);
+}
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+
+function outsideClose(event) {
+    if (event.target.id === "modal") {
+        closeModal();
+    }
+}
+
+document.addEventListener("keydown", (event) => {
+    const isModalOpen = document.getElementById("modal").style.display === "flex";
+    if (!isModalOpen) return;
+
+    if (event.key === "Escape") closeModal();
+    if (event.key === "ArrowRight") stepDoor(1);
+    if (event.key === "ArrowLeft") stepDoor(-1);
+});
+
+</script>
+
+</body>
+</html>
